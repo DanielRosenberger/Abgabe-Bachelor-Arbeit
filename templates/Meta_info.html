@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Eingabe Meta-Info</title>
+</head>
+<body>
+
+    <form id="inputs">
+        <verbindung class="meta_info">
+            <input class="input" type="text" name="layers" placeholder="Anzahl Layers"/>
+            <input class="input" type="text" name="aligned_length" placeholder="Slice - Aligned Length"/>
+            <input class="input" type="text" name="vertical_length" placeholder="Slice - Vertical Length"/>
+            <input class="input" type="text" name="slice_pitch" placeholder="Slice - Pitch"/>
+        </verbindung>
+
+    </form>
+
+    <h3 class="title"><button onclick="send_meta_info()"><span>Fertig</span></button>
+
+</body>
+
+<script>
+
+     function send_meta_info(){
+
+            let data = []
+
+            let chiplets = document.querySelectorAll(".meta_info");
+
+            for(var i = 0; i < chiplets.length; i++){
+
+                let inputs = chiplets[i].querySelectorAll("input")
+
+                const meta_info = {
+                    layers: Number(inputs[0].value),
+                    slice_aligned_length: Number(inputs[1].value),
+                    slice_vertical_length: Number(inputs[2].value),
+                    slice_pitch: Number(inputs[3].value)
+                }
+
+                data.push(meta_info)
+            
+            }
+            data = {meta_info:data}
+            console.log(data)
+
+            fetch('/send_meta_info', {
+                method:"POST",
+                headers:{ 'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            }).then(response => {
+   
+            window.location.href = '/chiplets';
+});
+            
+        }
+</script>
+
+</html>

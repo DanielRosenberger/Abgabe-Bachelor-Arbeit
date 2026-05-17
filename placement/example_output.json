@@ -1,0 +1,42 @@
+{
+
+
+    "chiplets": [
+
+        {
+            "name": "chiplet_A", 
+            "die_x_begin": 13,
+            "die_x_end" : 49, 
+            "logic_x_begin" : 25, 
+            "logic_y_end" : 60 
+        }
+
+
+    ], 
+
+    "connections": [
+        {
+            "slice_pairs": [
+                {
+                    "sender_x_begin" : 1,
+                    "sender_x_end" : 1,
+                    
+                    "sender_y_begin" : 4, 
+                    "sender_y_end" : 8,
+
+                    "receiver_x_begin" : 2, 
+                    "receiver_x_end" : 5, 
+                    
+                    "receiver_y_begin" : 39, 
+                    "receiver_y_end" : 41
+                }
+            ], 
+            "bandwidth" : 1000, 
+            "manhattan_distance" : 15
+        }
+         
+    ]
+
+
+
+}

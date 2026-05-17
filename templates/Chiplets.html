@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <title>Eingabe Chiplets</title>
+        <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Placement and Routingy</title>
+    <!--Google Fonts and Icons-->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined|Material+Icons+Round|Material+Icons+Sharp|Material+Icons+Two+Tone"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Foldit:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+        <style>      
+        body {
+        width: 100%;
+        height: 60vh;
+        margin: 0;
+        padding: 0;
+        background: rgb(255, 255, 255);
+        }
+      
+        form {
+        width: 430px;
+        height: fit-content;
+        border-radius: 3mm;
+        background: white;
+      }
+    .title {
+        width: 100%;
+      }
+      .title span {
+        width: fit-content;
+        font-family: poppins;
+        font-size: 22px;
+        background: rgb(235, 10, 10);
+        border-radius: 7mm;
+        padding: 5px 15px;
+        display: block;
+        margin: 30px 20px;
+        margin-bottom: 10px;
+      }
+      
+      .input {
+        width: 300px;
+        box-sizing: border-box;
+        padding: 15px;
+        height: 40px;
+        border-radius: 5mm;
+        border: 0.4mm solid rgb(90, 90, 90);
+        background: white;
+        font-family: poppins;
+      }
+      
+      .more {
+        width: 100%;
+        height: fit-content;
+        padding: 10px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: poppins;
+        font-size: 16px;
+        background: rgb(37, 146, 47);
+        border-top: 0.5mm solid rgb(0, 0, 0);
+        cursor: pointer;
+      }
+        </style>
+    </head>
+
+    <body>
+        <div class="center">
+        <form  id="inputs">
+            <h1 class="title"><span>Eingabe Chiplets</span></h1>
+        
+            
+            <span class="all-inputs" id="inputs">
+            <span class="inputf">
+                <chiplet class="chiplet">
+                <input class="input" type="text" name="name" placeholder="Name"/>
+                <input class="input" type="text" name="länge" placeholder="Länge"/>
+                <input class="input" type="text" name="weite" placeholder="Weite"/>
+                </chiplet>
+
+                </span>
+                </span>
+            </form>
+        
+        <br>
+        <br>
+        <div class="more" id="add"><span>Chiplet hinzufügen</span></div>
+
+        <h3 class="title"><button onclick="send_chiplets()"><span>Fertig</span></button>
+
+        </h3>
+
+        </div>
+    </body>
+
+    <script>
+        let add = document.getElementById("add")
+
+        add.addEventListener("click", () => {
+
+            let html = document.getElementById("inputs")
+
+            let neuer_chiplet = '<chiplet class="chiplet">'
+                + '<br><br><input class="input" type="text" name="name" placeholder="Name"/>'
+                +'<input class="input" type="text" name="länge" placeholder="Länge"/>'
+                +'<input class="input" type="text" name="weite" placeholder="Weite"/>'
+                + '</chiplet>'
+
+            html.insertAdjacentHTML("beforeend", neuer_chiplet)
+
+        })
+
+        let fertig = document.getElementById("fertig")
+
+        function send_chiplets(){
+
+            let data = []
+
+            let chiplets = document.querySelectorAll(".chiplet");
+
+            for(var i = 0; i < chiplets.length; i++){
+
+                let inputs = chiplets[i].querySelectorAll("input")
+
+                const neuer_chiplet = {
+                    name: inputs[0].value,
+                    logic_x_extension: Number(inputs[1].value),
+                    logic_y_extension: Number(inputs[2].value)
+                }
+
+                data.push(neuer_chiplet)
+            
+            }
+            data = {chiplets:data}
+            console.log(data)
+
+            fetch('/send_chiplets', {
+                method:"POST",
+                headers:{ 'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            }).then(response => {
+            if(response.ok){
+                window.location.href = "/Verbindungen";
+            } else {
+                alert("Fehler beim Speichern der Chiplets.");
+            }
+            })
+            .catch(error => {
+                console.error("Fehler:", error);
+            });
+            
+        }
+
+    </script>
+</html>

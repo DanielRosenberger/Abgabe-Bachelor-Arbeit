@@ -1,0 +1,209 @@
+{
+    "meta_info": {
+        "grid_length": 20420,
+        "layers": 3,
+        "horizontal_width": 765,
+        "control_distance": 800,
+        "lane_width": 26
+    },
+    "connections": [
+        {
+            "sender_side": 2,
+            "receiver_side": 0,
+            "number_of_slices": 1,
+            "start_x": 4448,
+            "start_y": 10532,
+            "goal_x": 7598,
+            "goal_y": 10532,
+            "sender_slices": [
+                {
+                    "x_begin": 3648,
+                    "x_end": 4447,
+                    "y_begin": 10033,
+                    "y_end": 11032
+                }
+            ],
+            "receiver_slices": [
+                {
+                    "x_begin": 7599,
+                    "x_end": 8398,
+                    "y_begin": 10033,
+                    "y_end": 11032
+                }
+            ]
+        },
+        {
+            "sender_side": 1,
+            "receiver_side": 1,
+            "number_of_slices": 1,
+            "start_x": 8899,
+            "start_y": 12619,
+            "goal_x": 3148,
+            "goal_y": 12832,
+            "sender_slices": [
+                {
+                    "x_begin": 8400,
+                    "x_end": 9399,
+                    "y_begin": 11819,
+                    "y_end": 12618
+                }
+            ],
+            "receiver_slices": [
+                {
+                    "x_begin": 2649,
+                    "x_end": 3648,
+                    "y_begin": 12032,
+                    "y_end": 12831
+                }
+            ]
+        },
+        {
+            "sender_side": 3,
+            "receiver_side": 1,
+            "number_of_slices": 2,
+            "start_x": 8899,
+            "start_y": 8165,
+            "goal_x": 8759,
+            "goal_y": 6795,
+            "sender_slices": [
+                {
+                    "x_begin": 8400,
+                    "x_end": 9399,
+                    "y_begin": 9019,
+                    "y_end": 9818
+                },
+                {
+                    "x_begin": 8400,
+                    "x_end": 9399,
+                    "y_begin": 8166,
+                    "y_end": 8965
+                }
+            ],
+            "receiver_slices": [
+                {
+                    "x_begin": 8260,
+                    "x_end": 9259,
+                    "y_begin": 5142,
+                    "y_end": 5941
+                },
+                {
+                    "x_begin": 8260,
+                    "x_end": 9259,
+                    "y_begin": 5995,
+                    "y_end": 6794
+                }
+            ]
+        },
+        {
+            "sender_side": 2,
+            "receiver_side": 0,
+            "number_of_slices": 2,
+            "start_x": 10913,
+            "start_y": 4201,
+            "goal_x": 12283,
+            "goal_y": 4201,
+            "sender_slices": [
+                {
+                    "x_begin": 9260,
+                    "x_end": 10059,
+                    "y_begin": 3702,
+                    "y_end": 4701
+                },
+                {
+                    "x_begin": 10113,
+                    "x_end": 10912,
+                    "y_begin": 3702,
+                    "y_end": 4701
+                }
+            ],
+            "receiver_slices": [
+                {
+                    "x_begin": 13137,
+                    "x_end": 13936,
+                    "y_begin": 3702,
+                    "y_end": 4701
+                },
+                {
+                    "x_begin": 12284,
+                    "x_end": 13083,
+                    "y_begin": 3702,
+                    "y_end": 4701
+                }
+            ]
+        },
+        {
+            "sender_side": 0,
+            "receiver_side": 3,
+            "number_of_slices": 2,
+            "start_x": 12283,
+            "start_y": 3148,
+            "goal_x": 8759,
+            "goal_y": 1988,
+            "sender_slices": [
+                {
+                    "x_begin": 13137,
+                    "x_end": 13936,
+                    "y_begin": 2649,
+                    "y_end": 3648
+                },
+                {
+                    "x_begin": 12284,
+                    "x_end": 13083,
+                    "y_begin": 2649,
+                    "y_end": 3648
+                }
+            ],
+            "receiver_slices": [
+                {
+                    "x_begin": 8260,
+                    "x_end": 9259,
+                    "y_begin": 2842,
+                    "y_end": 3641
+                },
+                {
+                    "x_begin": 8260,
+                    "x_end": 9259,
+                    "y_begin": 1989,
+                    "y_end": 2788
+                }
+            ]
+        },
+        {
+            "sender_side": 0,
+            "receiver_side": 3,
+            "number_of_slices": 2,
+            "start_x": 6106,
+            "start_y": 4641,
+            "goal_x": 3148,
+            "goal_y": 8378,
+            "sender_slices": [
+                {
+                    "x_begin": 6960,
+                    "x_end": 7759,
+                    "y_begin": 4142,
+                    "y_end": 5141
+                },
+                {
+                    "x_begin": 6107,
+                    "x_end": 6906,
+                    "y_begin": 4142,
+                    "y_end": 5141
+                }
+            ],
+            "receiver_slices": [
+                {
+                    "x_begin": 2649,
+                    "x_end": 3648,
+                    "y_begin": 9232,
+                    "y_end": 10031
+                },
+                {
+                    "x_begin": 2649,
+                    "x_end": 3648,
+                    "y_begin": 8379,
+                    "y_end": 9178
+                }
+            ]
+        }
+    ]
+}

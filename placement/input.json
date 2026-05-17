@@ -1,0 +1,23 @@
+{
+"meta_info": {"layers":3, "slice_aligned_length": 500, "slice_vertical_length": 200, "slice_pitch":10},
+
+
+"chiplets": [
+{"name": "DRAM1", "logic_x_extension": 4000, "logic_y_extension": 800},
+{"name": "Logic1", "logic_x_extension": 800, "logic_y_extension": 800},
+{"name": "Logic2", "logic_x_extension": 800, "logic_y_extension": 800},
+{"name": "Logic3", "logic_x_extension": 800, "logic_y_extension": 800},
+{"name": "Logic4", "logic_x_extension": 800, "logic_y_extension": 800},
+{"name": "Logic5", "logic_x_extension": 800, "logic_y_extension": 800}
+], 
+
+"connections": [
+    {"sender": "DRAM1", "receiver" : "Logic1", "bandwidth" : 500},
+    {"sender": "DRAM1", "receiver" : "Logic2", "bandwidth" : 500},
+    {"sender": "DRAM1", "receiver" : "Logic3", "bandwidth" : 500},
+    {"sender": "Logic1", "receiver" : "DRAM1", "bandwidth" : 500},
+    {"sender": "Logic2", "receiver" : "DRAM1", "bandwidth" : 500},
+    {"sender": "Logic3", "receiver" : "DRAM1", "bandwidth" : 500}
+]
+
+}

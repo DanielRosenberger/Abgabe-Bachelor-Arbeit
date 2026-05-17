@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <title>Eingabe Verbindungen</title>
+        <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Placement and Routingy</title>
+    <!--Google Fonts and Icons-->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined|Material+Icons+Round|Material+Icons+Sharp|Material+Icons+Two+Tone"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Foldit:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+        <style>      
+        body {
+        width: 100%;
+        height: 100vh;
+        margin: 0;
+        padding: 0;
+        background: rgb(255, 255, 255);
+        }
+        form {
+        width: 430px;
+        height: fit-content;
+        border-radius: 3mm;
+        background: white;
+      }
+        .title {
+        width: 100%;
+      }
+      .title span {
+        width: fit-content;
+        font-family: poppins;
+        font-size: 22px;
+        background: rgb(235, 10, 10);
+        border-radius: 7mm;
+        padding: 5px 15px;
+        display: block;
+        margin: 30px 20px;
+        margin-bottom: 10px;
+      }
+      .more {
+        width: 100%;
+        height: fit-content;
+        padding: 10px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: poppins;
+        font-size: 16px;
+        background: rgb(92, 214, 105);
+        border-top: 0.5mm solid rgb(0, 0, 0);
+        cursor: pointer;
+      }
+      .input {
+        width: 300px;
+        box-sizing: border-box;
+        padding: 15px;
+        height: 40px;
+        border-radius: 5mm;
+        border: 0.4mm solid rgb(90, 90, 90);
+        background: white;
+        font-family: poppins;
+        outline: none;
+      }
+        </style>
+    </head>
+
+    <body>
+        
+        <h1 class="title"><span>Eingabe Verbindungen</span></h1>
+    
+        <form id="inputs">
+            <verbindung class="verbindung">
+                <input class="input" type="text" name="sender1" placeholder="Sender"/>
+                <input class="input" type="text" name="empfänger1" placeholder="Empfänger"/>
+                <input class="input" type="text" name="bandbreite1" placeholder="Bandbreite"/>
+            </verbindung>
+        </form>
+
+        <br>
+        <br>
+
+        <div class="more" id="add">Verbindung hinzufügen</div>
+        <h2 class="title"><button onclick="send_verbindungen()"><span>Programm starten.</span></button>
+
+        <a href="/"><span>Startseite</span></a></h2>
+
+       
+    </body>
+
+
+    <script>
+        let add = document.getElementById("add")
+
+        add.addEventListener("click", () => {
+
+            let html = document.getElementById("inputs")
+
+            let neue_verbindung = '<br><br><verbindung class="verbindung">'
+                + '<input class="input" type="text" name="sender" placeholder="Sender"/>'
+                + '<input class="input" type="text" name="empfänger" placeholder="Empfänger"/>'
+                + '<input class="input" type="text" name="bandbreite" placeholder="Bandbreite"/>'
+                + '</verbindung>'
+
+            html.insertAdjacentHTML("beforeend", neue_verbindung)
+        })
+
+        
+        let fertig = document.getElementById("fertig")
+
+        function send_verbindungen(){
+
+            let data = []
+
+            let chiplets = document.querySelectorAll(".verbindung");
+
+            for(var i = 0; i < chiplets.length; i++){
+
+                let inputs = chiplets[i].querySelectorAll("input")
+
+                const neue_verbindung = {
+                    sender: inputs[0].value,
+                    receiver: inputs[1].value,
+                    bandwidth: Number(inputs[2].value)
+                }
+
+                data.push(neue_verbindung)
+            
+            }
+            data = {connections:data}
+            console.log(data)
+
+            fetch('/send_connections', {
+                method:"POST",
+                headers:{ 'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            }).then(response => {
+   
+            window.location.href = '/output';
+});
+            
+        }
+
+
+    </script>
+
+</html>
